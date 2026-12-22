@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         tl;dv Transcript Downloader
 // @namespace    https://github.com/luascfl
-// @version      1.2.0
+// @version      1.3.0
 // @description  Substitui o botão nativo de copiar do tl;dv. Ao clicar, copia a transcrição completa rolando o painel virtualizado, mantendo separação de quem falou, sem abrir o premium.
 // @author       Lucas Camilo Carvalho
 // @match        https://tldv.io/app/meetings/*
@@ -53,7 +53,12 @@
     await frame();
     collect();
 
-    await navigator.clipboard.writeText(out.join('\n\n'));
+    const text = out.join('\n\n');
+    await navigator.clipboard.writeText(text);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'tldv-transcricao.txt';
+    a.click();
     return out.length;
   }
 
