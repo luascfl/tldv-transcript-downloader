@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         tl;dv Transcript Downloader
 // @namespace    https://github.com/luascfl
-// @version      1.1.0
+// @version      1.2.0
 // @description  Substitui o botão nativo de copiar do tl;dv. Ao clicar, copia a transcrição completa rolando o painel virtualizado, mantendo separação de quem falou, sem abrir o premium.
 // @author       Lucas Camilo Carvalho
 // @match        https://tldv.io/app/meetings/*
@@ -58,12 +58,8 @@
   }
 
   function isNativeCopyButton(el) {
-    const btn = el.closest('button, [role="button"], a');
-    if (!btn) return null;
-    const label = (btn.innerText || btn.getAttribute('aria-label') || btn.title || '').trim().toLowerCase();
-    const html = btn.innerHTML.toLowerCase();
-    if (label.includes('copiar') || label.includes('copy') || html.includes('copy')) return btn;
-    return null;
+    const btn = el.closest('[data-testid="copy-full-transcript-button"]');
+    return btn || null;
   }
 
   document.addEventListener('click', async (event) => {
