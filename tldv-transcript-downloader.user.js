@@ -7,6 +7,8 @@
 // @match        https://tldv.io/app/meetings/*
 // @grant        none
 // @license      MIT
+// @updateURL    https://raw.githubusercontent.com/luascfl/tldv-transcript-downloader/main/tldv-transcript-downloader.user.js
+// @downloadURL  https://raw.githubusercontent.com/luascfl/tldv-transcript-downloader/main/tldv-transcript-downloader.user.js
 // ==/UserScript==
 
 (function () {
